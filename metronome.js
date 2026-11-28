@@ -109,14 +109,14 @@ function scheduleNote(beatNumber, time) {
     //   gainNode.gain.value = calcVolume(accentVolume);
     // }
 
-    const now = audioCtx.currentTime;
+    const now = metronomeAudioContext.currentTime;
 
     const pitch = 950.0;
-    osc.frequency.setValueAtTime(pitch * 1.4, now);
-    osc.frequency.exponentialRampToValueAtTime(pitch, now + 0.015);
-    gainNode.gain.setValueAtTime(0.001, now);
-    gainNode.gain.linearRampToValueAtTime(0.8, now + 0.002);
-    gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+    osc.frequency.setValueAtTime(pitch * 1.4, time);
+    osc.frequency.exponentialRampToValueAtTime(pitch, time + 0.015);
+    gainNode.gain.setValueAtTime(0.001, time);
+    gainNode.gain.linearRampToValueAtTime(0.8, time + 0.002);
+    gainNode.gain.exponentialRampToValueAtTime(0.001, time + 0.09);
     // Leaving here for later in case I want accents
     // gainNode.gain.value = calcVolume(accentVolume);
     //
@@ -124,7 +124,7 @@ function scheduleNote(beatNumber, time) {
     const noiseBuffer = metronomeAudioContext.createBuffer(
       1,
       bufferSize,
-      audioCtx.sampleRate,
+      metronomeAudioContext.sampleRate,
     );
     const data = noiseBuffer.getChannelData(0);
 
@@ -137,22 +137,22 @@ function scheduleNote(beatNumber, time) {
 
     const filter = metronomeAudioContext.createBiquadFilter();
     filter.type = "bandpass";
-    filter.frequency.setValueAtTime(pitch * 2.2, now);
-    filter.Q.setValueAtTime(4, now);
+    filter.frequency.setValueAtTime(pitch * 2.2, time);
+    filter.Q.setValueAtTime(4, time);
 
     const noiseGain = metronomeAudioContext.createGain();
-    noiseGain.gain.setValueAtTime(4.4, now);
-    noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.015);
+    noiseGain.gain.setValueAtTime(4.4, time);
+    noiseGain.gain.exponentialRampToValueAtTime(0.001, time + 0.015);
 
     noise.connect(filter);
     filter.connect(noiseGain);
     noiseGain.connect(metronomeAudioContext.destination);
 
-    osc.start(now);
-    osc.stop(now + 0.1);
+    osc.start(time);
+    osc.stop(time + 0.1);
 
-    noise.start(now);
-    noise.stop(now + 0.02);
+    noise.start(time);
+    noise.stop(time + 0.02);
   }
 }
 

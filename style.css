@@ -254,6 +254,7 @@ body {
 
 .soundClips {
     display: flex;
+    flex-direction: column;
     height: 300px;
     overflow: scroll;
     color: white;
