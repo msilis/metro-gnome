@@ -142,7 +142,7 @@ body {
     width: 1rem;
     height: 1px;
     background-color: white;
-    transform: rotate(90deg) translateX(-4px) translateY(5px);
+    transform: rotate(90deg) translateX(-10px) translateY(5px);
 }
 
 .tempoButtonPlus:hover {
@@ -360,4 +360,29 @@ body {
     transform: translateX(-50%);
     box-shadow: 0 0 8px currentColor;
     z-index: 3;
+}
+
+/* Random */
+
+.random {
+    padding: 1rem;
+    outline: 2px solid white;
+    border-radius: 10px;
+    max-width: fit-content;
+    box-shadow: 4px 4px 4px white;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    justify-items: space-between;
+}
+
+.randomResultDisplay {
+    color: white;
+    font-size: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
 }
