@@ -385,6 +385,7 @@ body {
     flex-direction: column;
     align-items: center;
     margin: 0;
+    height: 140px;
 }
 
 .stampWrapper {
@@ -396,8 +397,10 @@ body {
 #stampButton {
     background-color: white;
     border: 2px solid black;
-    border-radius: 5px;
+    border-bottom: none;
+    border-radius: 5px 5px 0 0;
     font-weight: bold;
+    transform: translateX(48px) rotate(90deg);
 
     &:hover {
         cursor: pointer;
@@ -408,7 +411,7 @@ body {
     border-radius: 15px;
 }
 
-#dialogCloseButton {
+.dialogCloseButton {
     background-color: transparent;
     border: none;
 
@@ -429,14 +432,114 @@ body {
     width: 6rem;
     border: 1px solid black;
     border-radius: 5px;
+    transition: background-color ease-in-out 0.3s;
+
+    &:hover {
+        cursor: pointer;
+        background-color: gold;
+    }
 }
 
 .stampedShape {
     background-color: royalblue;
-    clip-path: shape(
+    /*clip-path: shape(
         from 50% 91%,
         line to 90% 50%,
         arc to 50% 9% of 1%,
         arc to 10% 50% of 1%
+    );*/
+    clip-path: polygon(
+        50% 0,
+        calc(50% * (1 + sin(0.4turn))) calc(50% * (1 - cos(0.4turn))),
+        calc(50% * (1 - sin(0.2turn))) calc(50% * (1 - cos(0.2turn))),
+        calc(50% * (1 + sin(0.2turn))) calc(50% * (1 - cos(0.2turn))),
+        calc(50% * (1 - sin(0.4turn))) calc(50% * (1 - cos(0.4turn)))
     );
+
+    &:hover {
+        cursor: default;
+        background-color: royalblue;
+    }
+}
+
+#settingsCog {
+    border: none;
+    position: absolute;
+    height: 30px;
+    width: 30px;
+    top: 1rem;
+    right: 1rem;
+    background-color: rgba(0, 0, 0, 0.2);
+    clip-path: shape(
+        from 55.56% 0%,
+        line by 1.01% 6.57%,
+        line by 9.6% 2.53%,
+        line by 4.04% -5.56%,
+        line by 9.6% 5.56%,
+        line by -2.53% 6.57%,
+        line by 7.07% 7.07%,
+        line by 6.57% -2.53%,
+        line by 5.56% 9.6%,
+        line by -5.56% 4.04%,
+        line by 2.53% 9.6%,
+        line by 6.57% 1.01%,
+        vline by 11.11%,
+        line by -6.57% 1.01%,
+        line by -2.53% 9.6%,
+        line by 5.56% 4.04%,
+        line by -5.56% 9.6%,
+        line by -6.57% -2.53%,
+        line by -7.07% 7.07%,
+        line by 2.53% 6.57%,
+        line by -9.6% 5.56%,
+        line by -4.04% -5.56%,
+        line by -9.6% 2.53%,
+        line by -1.01% 6.57%,
+        hline to 44.44%,
+        line by -1.01% -6.57%,
+        line by -9.6% -2.53%,
+        line by -4.04% 5.56%,
+        line by -9.6% -5.56%,
+        line by 2.53% -6.57%,
+        line by -7.07% -7.07%,
+        line by -6.57% 2.53%,
+        line by -5.56% -9.6%,
+        line by 5.56% -4.04%,
+        line by -2.53% -9.6%,
+        line by -6.57% -1.01%,
+        vline to 44.44%,
+        line by 6.57% -1.01%,
+        line by 2.53% -9.6%,
+        line by -5.56% -4.04%,
+        line by 5.56% -9.6%,
+        line by 6.57% 2.53%,
+        line by 7.07% -7.07%,
+        line by -2.53% -6.57%,
+        line to 29.8% 3.54%,
+        line by 4.04% 5.56%,
+        line by 9.6% -2.53%,
+        line by 1.01% -6.57%,
+        hline by 11.11%,
+        close,
+        move by -5.56% 28.79%,
+        arc by 0% 42.42% of 21.21% large cw,
+        arc by 0% -42.42% of 21.21% small cw,
+        close
+    );
+    transition: rotate ease-in-out 0.8s;
+
+    &:hover {
+        transform: rotate(45deg);
+        cursor: pointer;
+    }
+}
+
+.settingsDialog {
+    width: 500px;
+}
+
+input[type="radio"] {
+    &:hover {
+        cursor: pointer;
+    }
 }

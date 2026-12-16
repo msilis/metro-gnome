@@ -14,6 +14,37 @@
     </head>
     <body>
         <h3 class="title">August and Archie's Practice Tools //</h3>
+        <div class="settingsCogContainer">
+            <button
+                id="settingsCog"
+                role="button"
+                commandfor="settings-dialog"
+                command="show-modal"
+            ></button>
+            <dialog id="settings-dialog" class="settingsDialog">
+                <button
+                    commandfor="settings-dialog"
+                    class="dialogCloseButton"
+                    command="close"
+                >
+                    X
+                </button>
+                <div class="settingsContainer">
+                    <h2>Random numbers</h2>
+                    <label htmlFor="startNumber">Start</label>
+                    <input type="number" id="startNumber" min="1" max="12" />
+                    <label htmlFor="endNumber">End</label>
+                    <input type="number" id="endNumber" min="1" max="12" />
+                </div>
+                <div class="settingsContainer">
+                    <h2>Stamp shape</h2>
+                    <label htmlFor="starShape">Star</label>
+                    <input name="shape" type="radio" id="starShape" />
+                    <label htmlFor="heartShape">Star</label>
+                    <input name="shape" type="radio" id="heartShape" />
+                </div>
+            </dialog>
+        </div>
         <div class="firstRow">
             <div class="metronome">
                 <div class="tempoSelectorWrapper">
@@ -83,6 +114,15 @@
                         Pick a number!
                     </button>
                 </div>
+                <div class="stampWrapper">
+                    <button
+                        id="stampButton"
+                        command="show-modal"
+                        commandfor="stamp-dialog"
+                    >
+                        Stamps
+                    </button>
+                </div>
             </div>
         </div>
         <div class="secondRow">
@@ -114,18 +154,10 @@
                     </button>
                 </div>
             </section>
-            <div class="stampWrapper">
-                <button
-                    id="stampButton"
-                    command="show-modal"
-                    commandfor="stamp-dialog"
-                >
-                    Stamps
-                </button>
-            </div>
+
             <dialog class="stampDialog" id="stamp-dialog">
                 <button
-                    id="dialogCloseButton"
+                    class="dialogCloseButton"
                     command="close"
                     commandfor="stamp-dialog"
                 >
