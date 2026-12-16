@@ -80,7 +80,7 @@
                         <p id="numberDisplay"></p>
                     </div>
                     <button class="controlButton" id="generateRandom">
-                        Get me that number!
+                        Pick a number!
                     </button>
                 </div>
             </div>
@@ -114,6 +114,25 @@
                     </button>
                 </div>
             </section>
+            <div class="stampWrapper">
+                <button
+                    id="stampButton"
+                    command="show-modal"
+                    commandfor="stamp-dialog"
+                >
+                    Stamps
+                </button>
+            </div>
+            <dialog class="stampDialog" id="stamp-dialog">
+                <button
+                    id="dialogCloseButton"
+                    command="close"
+                    commandfor="stamp-dialog"
+                >
+                    X
+                </button>
+                <div class="stampList" id="stampList"></div>
+            </dialog>
         </div>
     </body>
 </html>

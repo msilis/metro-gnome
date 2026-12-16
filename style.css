@@ -386,3 +386,57 @@ body {
     align-items: center;
     margin: 0;
 }
+
+.stampWrapper {
+    position: absolute;
+    right: 0;
+    top: 25%;
+}
+
+#stampButton {
+    background-color: white;
+    border: 2px solid black;
+    border-radius: 5px;
+    font-weight: bold;
+
+    &:hover {
+        cursor: pointer;
+    }
+}
+
+.stampDialog {
+    border-radius: 15px;
+}
+
+#dialogCloseButton {
+    background-color: transparent;
+    border: none;
+
+    &:hover {
+        cursor: pointer;
+        color: red;
+    }
+}
+
+.stampList {
+    display: flex;
+    padding: 2rem;
+    gap: 0.5rem;
+}
+
+.stamp {
+    height: 6rem;
+    width: 6rem;
+    border: 1px solid black;
+    border-radius: 5px;
+}
+
+.stampedShape {
+    background-color: royalblue;
+    clip-path: shape(
+        from 50% 91%,
+        line to 90% 50%,
+        arc to 50% 9% of 1%,
+        arc to 10% 50% of 1%
+    );
+}
