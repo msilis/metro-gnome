@@ -424,7 +424,9 @@ body {
 .stampList {
     display: flex;
     padding: 2rem;
+    max-width: 600px;
     gap: 0.5rem;
+    flex-wrap: wrap;
 }
 
 .stamp {
@@ -531,6 +533,7 @@ body {
     &:hover {
         transform: rotate(45deg);
         cursor: pointer;
+        background-color: rgba(0, 0, 0, 0.7);
     }
 }
 
