@@ -421,6 +421,317 @@ body {
     }
 }
 
+.stampListWrapper {
+    position: relative;
+    --cannon-x: 16px;
+    --cannon-direction: -1;
+    overflow: hidden;
+}
+
+.confettiPiece {
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    opacity: 0;
+    animation: confetti-cannon 1.6s linear 1 forwards;
+    animation-name: none;
+}
+
+.confettiPiece:nth-child(even) {
+    --cannon-direction: 1;
+}
+
+.stampListWrapper.fireA .confettiPiece {
+    animation-name: confetti-cannon;
+}
+
+.stampListWrapper.fireB .confettiPiece {
+    animation-name: confetti-cannon-again;
+}
+
+@keyframes confetti-cannon {
+    0% {
+        transform: translate(
+                calc(var(--dx) * 0 * var(--cannon-direction)),
+                calc(var(--peak) * 0)
+            )
+            rotate(0deg) scale(0.35);
+        opacity: 0;
+    }
+    8% {
+        transform: translate(
+                calc(var(--dx) * 0.12 * var(--cannon-direction)),
+                calc(var(--peak) * -0.42)
+            )
+            rotate(60deg) scale(1);
+        opacity: 1;
+    }
+    25% {
+        transform: translate(
+                calc(var(--dx) * 0.33 * var(--cannon-direction)),
+                calc(var(--peak) * -0.82)
+            )
+            rotate(170deg) scale(1);
+    }
+    45% {
+        transform: translate(
+                calc(var(--dx) * 0.55 * var(--cannon-direction)),
+                calc(var(--peak) * -1)
+            )
+            rotate(300deg) scale(1);
+    }
+    65% {
+        transform: translate(
+                calc(var(--dx) * 0.75 * var(--cannon-direction)),
+                calc(var(--peak) * -0.82)
+            )
+            rotate(420deg) scale(1);
+        opacity: 1;
+    }
+    85% {
+        transform: translate(
+                calc(var(--dx) * 0.91 * var(--cannon-direction)),
+                calc(var(--peak) * -0.3)
+            )
+            rotate(530deg) scale(1);
+    }
+    100% {
+        transform: translate(
+                calc(var(--dx) * 1 * var(--cannon-direction)),
+                calc(var(--peak) * 0.55)
+            )
+            rotate(620deg) scale(1);
+        opacity: 0;
+    }
+}
+
+@keyframes confetti-cannon-again {
+    0% {
+        transform: translate(
+                calc(var(--dx) * 0 * var(--cannon-direction)),
+                calc(var(--peak) * 0)
+            )
+            rotate(0deg) scale(0.35);
+        opacity: 0;
+    }
+    8% {
+        transform: translate(
+                calc(var(--dx) * 0.12 * var(--cannon-direction)),
+                calc(var(--peak) * -0.42)
+            )
+            rotate(60deg) scale(1);
+        opacity: 1;
+    }
+    25% {
+        transform: translate(
+                calc(var(--dx) * 0.33 * var(--cannon-direction)),
+                calc(var(--peak) * -0.82)
+            )
+            rotate(170deg) scale(1);
+    }
+    45% {
+        transform: translate(
+                calc(var(--dx) * 0.55 * var(--cannon-direction)),
+                calc(var(--peak) * -1)
+            )
+            rotate(300deg) scale(1);
+    }
+    65% {
+        transform: translate(
+                calc(var(--dx) * 0.75 * var(--cannon-direction)),
+                calc(var(--peak) * -0.82)
+            )
+            rotate(420deg) scale(1);
+        opacity: 1;
+    }
+    85% {
+        transform: translate(
+                calc(var(--dx) * 0.91 * var(--cannon-direction)),
+                calc(var(--peak) * -0.3)
+            )
+            rotate(530deg) scale(1);
+    }
+    100% {
+        transform: translate(
+                calc(var(--dx) * 1 * var(--cannon-direction)),
+                calc(var(--peak) * 0.55)
+            )
+            rotate(620deg) scale(1);
+        opacity: 0;
+    }
+}
+
+.confettiPiece:nth-child(1) {
+    --dx: 386px;
+    --peak: 35px;
+    background: #c084fc;
+    width: 6px;
+    height: 14px;
+    animation-duration: 1.45s;
+    animation-delay: 0s;
+}
+
+.confettiPiece:nth-child(2) {
+    --dx: 422px;
+    --peak: 46px;
+    background: #ffd444;
+    width: 10px;
+    height: 10px;
+    animation-duration: 1.58s;
+    animation-delay: 0.035s;
+}
+.confettiPiece:nth-child(3) {
+    --dx: 455px;
+    --peak: 58px;
+    background: #f472b6;
+    width: 14px;
+    height: 6px;
+    animation-duration: 1.71s;
+    animation-delay: 0.07s;
+    border-radius: 50%;
+}
+.confettiPiece:nth-child(4) {
+    --dx: 486px;
+    --peak: 71px;
+    background: #57d9a3;
+    width: 8px;
+    height: 8px;
+    animation-duration: 1.84s;
+    animation-delay: 0.105s;
+}
+.confettiPiece:nth-child(5) {
+    --dx: 514px;
+    --peak: 85px;
+    background: #ff9040;
+    width: 12px;
+    height: 6px;
+    animation-duration: 1.97s;
+    animation-delay: 0.14s;
+}
+.confettiPiece:nth-child(6) {
+    --dx: 381px;
+    --peak: 71px;
+    background: #ff6b6b;
+    width: 6px;
+    height: 10px;
+    animation-duration: 1.45s;
+    animation-delay: 0.175s;
+}
+.confettiPiece:nth-child(7) {
+    --dx: 407px;
+    --peak: 85px;
+    background: #b8ff57;
+    width: 10px;
+    height: 14px;
+    animation-duration: 1.58s;
+    animation-delay: 0s;
+    border-radius: 50%;
+}
+.confettiPiece:nth-child(8) {
+    --dx: 430px;
+    --peak: 100px;
+    background: #38bdf8;
+    width: 14px;
+    height: 8px;
+    animation-duration: 1.71s;
+    animation-delay: 0.035s;
+}
+.confettiPiece:nth-child(9) {
+    --dx: 450px;
+    --peak: 116px;
+    background: #c084fc;
+    width: 8px;
+    height: 12px;
+    animation-duration: 1.84s;
+    animation-delay: 0.07s;
+}
+.confettiPiece:nth-child(10) {
+    --dx: 328px;
+    --peak: 93px;
+    background: #ffd444;
+    width: 12px;
+    height: 8px;
+    animation-duration: 1.97s;
+    animation-delay: 0.105s;
+}
+.confettiPiece:nth-child(11) {
+    --dx: 346px;
+    --peak: 108px;
+    background: #f472b6;
+    width: 6px;
+    height: 14px;
+    animation-duration: 1.45s;
+    animation-delay: 0.14s;
+    border-radius: 50%;
+}
+.confettiPiece:nth-child(12) {
+    --dx: 360px;
+    --peak: 124px;
+    background: #57d9a3;
+    width: 10px;
+    height: 10px;
+    animation-duration: 1.58s;
+    animation-delay: 0.175s;
+}
+.confettiPiece:nth-child(13) {
+    --dx: 371px;
+    --peak: 141px;
+    background: #ff9040;
+    width: 14px;
+    height: 6px;
+    animation-duration: 1.71s;
+    animation-delay: 0s;
+}
+.confettiPiece:nth-child(14) {
+    --dx: 264px;
+    --peak: 111px;
+    background: #ff6b6b;
+    width: 8px;
+    height: 8px;
+    animation-duration: 1.84s;
+    animation-delay: 0.035s;
+}
+.confettiPiece:nth-child(15) {
+    --dx: 273px;
+    --peak: 127px;
+    background: #b8ff57;
+    width: 12px;
+    height: 6px;
+    animation-duration: 1.97s;
+    animation-delay: 0.07s;
+    border-radius: 50%;
+}
+.confettiPiece:nth-child(16) {
+    --dx: 279px;
+    --peak: 143px;
+    background: #38bdf8;
+    width: 6px;
+    height: 10px;
+    animation-duration: 1.45s;
+    animation-delay: 0.105s;
+}
+.confettiPiece:nth-child(17) {
+    --dx: 280px;
+    --peak: 160px;
+    background: #c084fc;
+    width: 10px;
+    height: 14px;
+    animation-duration: 1.58s;
+    animation-delay: 0.14s;
+}
+.confettiPiece:nth-child(18) {
+    --dx: 193px;
+    --peak: 123px;
+    background: #ffd444;
+    width: 14px;
+    height: 8px;
+    animation-duration: 1.71s;
+    animation-delay: 0.175s;
+}
+
 .stampList {
     display: flex;
     padding: 2rem;
