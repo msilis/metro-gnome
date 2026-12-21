@@ -76,7 +76,6 @@ function checkAllStamped() {
   const allStamped = totalStamps > 0 && totalNotStamped === 0;
 
   if (allStamped && !hasFiredForBatch) {
-    console.log("all have ben stamped");
     hasFiredForBatch = true;
     fireConfetti();
   }
@@ -97,7 +96,8 @@ generateButton.addEventListener("click", () => {
   resetStampsAndConfetti();
   if (Number(randomStartNumber) < Number(randomEndNumber)) {
     number = Math.floor(
-      Math.random() * (Number(randomEndNumber) - Number(randomStartNumber)) +
+      Math.random() *
+        (Number(randomEndNumber) - Number(randomStartNumber) + 1) +
         Number(randomStartNumber),
     );
   }
@@ -117,3 +117,10 @@ generateButton.addEventListener("click", () => {
     });
   }
 });
+
+function numberSettingInit() {
+  startNumber.value = randomStartNumber;
+  endNumber.value = randomEndNumber;
+}
+
+numberSettingInit();
