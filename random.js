@@ -75,9 +75,6 @@ function checkAllStamped() {
   ).length;
   const allStamped = totalStamps > 0 && totalNotStamped === 0;
 
-  console.log(allStamped, "all stamped");
-  console.log(totalStamps, "total stamps");
-  console.log(totalNotStamped, "total not stamped");
   if (allStamped && !hasFiredForBatch) {
     console.log("all have ben stamped");
     hasFiredForBatch = true;
