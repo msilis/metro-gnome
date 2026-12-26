@@ -5,10 +5,14 @@ const stampListWrapper = document.getElementById("stampListWrapper");
 const stampList = document.getElementById("stampList");
 const startNumber = document.getElementById("startNumber");
 const endNumber = document.getElementById("endNumber");
+const starShapeSelection = document.getElementById("starShape");
+const heartShapeSelection = document.getElementById("heartShape");
+const shapeSettings = document.getElementById("shapeSettings");
 
 let firingToggle = false;
 let hasFiredForBatch = false;
 
+const stamps = document.querySelectorAll(".stamp");
 const totalStamps = document.querySelectorAll(".stamp").length;
 const totalNotStamped = document.querySelectorAll(
   ".stamp:not(.stampedShape)",
@@ -107,11 +111,14 @@ generateButton.addEventListener("click", () => {
   generateStamps(number, stampList);
 
   const stamps = document.querySelectorAll("div.stamp");
+  const starIsChecked = starShapeSelection.checked;
 
   if (stamps) {
     stamps.forEach((item) => {
       item.addEventListener("click", (e) => {
-        e.currentTarget.classList.add("stampedShape");
+        starIsChecked
+          ? e.currentTarget.classList.add("stampedShape", "star")
+          : e.currentTarget.classList.add("stampedShape", "heart");
         checkAllStamped();
       });
     });

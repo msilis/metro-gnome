@@ -734,6 +734,7 @@ body {
 
 .stampList {
     display: flex;
+    justify-content: center;
     padding: 2rem;
     max-width: 600px;
     gap: 0.5rem;
@@ -755,12 +756,14 @@ body {
 
 .stampedShape {
     background-color: royalblue;
-    /*clip-path: shape(
-        from 50% 91%,
-        line to 90% 50%,
-        arc to 50% 9% of 1%,
-        arc to 10% 50% of 1%
-    );*/
+
+    &:hover {
+        cursor: default;
+        background-color: royalblue;
+    }
+}
+
+.star {
     clip-path: polygon(
         50% 0,
         calc(50% * (1 + sin(0.4turn))) calc(50% * (1 - cos(0.4turn))),
@@ -768,11 +771,15 @@ body {
         calc(50% * (1 + sin(0.2turn))) calc(50% * (1 - cos(0.2turn))),
         calc(50% * (1 - sin(0.4turn))) calc(50% * (1 - cos(0.4turn)))
     );
+}
 
-    &:hover {
-        cursor: default;
-        background-color: royalblue;
-    }
+.heart {
+    clip-path: shape(
+        from 50% 91%,
+        line to 90% 50%,
+        arc to 50% 9% of 1%,
+        arc to 10% 50% of 1%
+    );
 }
 
 #settingsCog {
@@ -839,7 +846,7 @@ body {
         arc by 0% -42.42% of 21.21% small cw,
         close
     );
-    transition: rotate ease-in-out 0.8s;
+    transition: transform ease-in-out 1.5s;
 
     &:hover {
         transform: rotate(45deg);
